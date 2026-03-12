@@ -264,6 +264,7 @@ public:
 	std::vector<Wstr> directExtVec;
 	int		linkDetectMode;
 	int		clickOpenMode;
+	BOOL	DisableUrlOpen; // when TRUE, url links won't be opened by click/dblclick
 	time_t	lastVacuum;
 
 	std::wregex	*urlex_re;

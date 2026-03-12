@@ -335,6 +335,11 @@ JumpLinkRes JumpLinkWithCheck(TWin *parent, Cfg *cfg, const WCHAR *s, DWORD flg)
 	LinkKind	lk = GetLinkKind(cfg, s);
 	LinkActKind	ak = GetLinkActKind(cfg, lk, (flg & JLF_VIEWER) ? TRUE : FALSE);
 
+	if (cfg && cfg->DisableUrlOpen) {
+		// If disabled, always skip opening URLs or files
+		return JLR_SKIP;
+	}
+
 	if (ak == LAK_CLICK    &&  (flg & JLF_DBLCLICK) ||
 		ak == LAK_DBLCLICK && !(flg & JLF_DBLCLICK) ||
 		ak == LAK_NONE) {

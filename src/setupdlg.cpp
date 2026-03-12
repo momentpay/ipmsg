@@ -1480,7 +1480,7 @@ BOOL TSetupDlg::EvCreate(LPARAM lParam)
 	if (cfg->PasswordUse) {
 		idVec.push_back(PASSWORD_SHEET);
 	}
-	idVec.push_back(LOG_SHEET);
+//	idVec.push_back(LOG_SHEET);
 	idVec.push_back(AUTOSAVE_SHEET);
 /*	idVec.push_back(REMOTE_SHEET);
 	if (gEnableHook

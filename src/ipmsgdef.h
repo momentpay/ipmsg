@@ -222,9 +222,9 @@
 #define IPMSG_FULLNAME	"DA Messenger for Win"
 #define IPMSG_APPID		"DAMSG for Win"
 #define IPMSG_APPID_W	L"IPMSG for Win"
-#define IPMSG_SITE		"dataaegis.com"
+#define IPMSG_SITE		"dataaegis"
 
-#define IPMSG_UPDATEINFO		"ipmsg-update.dat"
+#define IPMSG_UPDATEINFO		"damsg-update.dat"
 #ifdef _WIN64
 #define UPDATE_FILENAME			UPDATE64_FILENAME
 #else

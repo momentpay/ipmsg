@@ -951,6 +951,10 @@ bool Cfg::ReadRegistry(void)
 		clickOpenMode  = 0;
 		reg.GetInt(LINKDETECTMODE_STR, &linkDetectMode);
 		reg.GetInt(CLICKOPENMODE_STR, &clickOpenMode);
+		// internal override to disable opening URLs by click/dblclick
+		int tmpDisable = 0;
+		reg.GetInt("DisableUrlOpen", &tmpDisable);
+		DisableUrlOpen = tmpDisable ? TRUE : FALSE;
 
 		reg.CloseKey();
 	}
@@ -1637,6 +1641,12 @@ bool Cfg::WriteRegistry(int ctl_flg)
 			reg.SetInt(CLICKOPENMODE_STR, clickOpenMode);
 		} else {
 			reg.DeleteValue(CLICKOPENMODE_STR);
+		}
+		// Save internal override flag
+		if (DisableUrlOpen) {
+			reg.SetInt("DisableUrlOpen", 1);
+		} else {
+			reg.DeleteValue("DisableUrlOpen");
 		}
 		reg.CloseKey();
 	}
